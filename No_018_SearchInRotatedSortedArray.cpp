@@ -15,7 +15,7 @@ using namespace std;
  * Difficulty: Medium
  * Level: Level 1
  * Pattern: Binary Search (Pivot Search + Subarray Binary Search)
- * Why/Skill: Identify sorted half & pivot comparison in O(log N)
+ * Why/Skill: Find pivot and select valid sorted sub-range in O(log N)
  * 
  * Complexity:
  * - Time Complexity: O(log N) logarithmic search time.
@@ -24,11 +24,10 @@ using namespace std;
 
 class Solution {
 public:
-    // Pass 2 Strategy: Find pivot first, then search target in the valid sorted half
-    int searchRotatedArrayPass2(vector<int> v, int target) {
+    int search(vector<int>& v, int target) {
         if (v.empty()) return -1;
 
-        // Pass 1: Binary search for the pivot (smallest element)
+        // Pass 1: Find the pivot (index of the smallest element)
         int left = 0;
         int right = v.size() - 1;
         while (left < right) {
@@ -66,58 +65,41 @@ public:
         return -1;
     }
 
-    // Pass 1 Strategy: Direct 1-Pass Binary Search checking sorted half bounds
-    int searchRotatedArrayPass1(vector<int> v, int target) {
-        int left = 0;
-        int right = v.size() - 1;
-
-        while (left <= right) {
-            int mid = left + (right - left) / 2;
-
-            if (v[mid] == target) return mid;
-
-            // Check if left half is sorted
-            if (v[left] <= v[mid]) {
-                if (v[left] <= target && target < v[mid]) {
-                    right = mid - 1; // Target is in left half
-                } else {
-                    left = mid + 1;  // Target is in right half
-                }
-            } else {
-                // Right half must be sorted
-                if (v[mid] < target && target <= v[right]) {
-                    left = mid + 1;  // Target is in right half
-                } else {
-                    right = mid - 1; // Target is in left half
-                }
-            }
-        }
-
-        return -1;
-    }
+    // Pass 1 approch
+    // Code here
 };
+
+
 
 int main() {
     cout << "Running No. 18: Search in Rotated Sorted Array..." << endl;
     Solution solver;
     
-    // Test Case 1: Standard user example (Pass 2)
+    // Test Case 1: Standard user example
     vector<int> nums1 = {5, 6, 7, 8, 9, 1, 2, 3, 4};
-    assert(solver.searchRotatedArrayPass2(nums1, 3) == 7);
-    cout << "Test Case 1 Passed (Pass 2): search(3) -> index 7" << endl;
+    assert(solver.search(nums1, 3) == 7);
+    cout << "Test Case 1 Passed: search(3) -> index 7" << endl;
 
-    // Test Case 2: Target is the last element (Pass 2)
-    assert(solver.searchRotatedArrayPass2(nums1, 4) == 8);
-    cout << "Test Case 2 Passed (Pass 2): search(4) -> index 8" << endl;
+    // Test Case 2: Target is the last element
+    assert(solver.search(nums1, 4) == 8);
+    cout << "Test Case 2 Passed: search(4) -> index 8" << endl;
 
-    // Test Case 3: Pass 1 verification
-    assert(solver.searchRotatedArrayPass1(nums1, 3) == 7);
-    cout << "Test Case 3 Passed (Pass 1): search(3) -> index 7" << endl;
+    // Test Case 3: Target is the first element
+    assert(solver.search(nums1, 5) == 0);
+    cout << "Test Case 3 Passed: search(5) -> index 0" << endl;
 
-    // Test Case 4: LeetCode example (Pass 1)
+    // Test Case 4: Target is the maximum element
+    assert(solver.search(nums1, 9) == 4);
+    cout << "Test Case 4 Passed: search(9) -> index 4" << endl;
+
+    // Test Case 5: Target not found
+    assert(solver.search(nums1, 10) == -1);
+    cout << "Test Case 5 Passed: search(10) -> index -1" << endl;
+
+    // Test Case 6: LeetCode example
     vector<int> nums2 = {4, 5, 6, 7, 0, 1, 2};
-    assert(solver.searchRotatedArrayPass1(nums2, 0) == 4);
-    cout << "Test Case 4 Passed (Pass 1): search(0) -> index 4" << endl;
+    assert(solver.search(nums2, 0) == 4);
+    cout << "Test Case 6 Passed: search(0) -> index 4" << endl;
 
     cout << "\nAll test cases passed successfully!" << endl;
     return 0;

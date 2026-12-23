@@ -26,7 +26,21 @@ using namespace std;
 class Solution {
 public:
     // TODO: Implement your solution here
-};
+
+    // Calculate the max depth of left sub tree and right sub tree from root
+    // recursive function curr= root
+    // max_depth{
+    // if curr == null ptr return 0
+    // left = max_depth(curr->left)
+    // right = max_depth(curr->right)
+    // return 1+ max(left,right)
+    // }
+    // max_depth_right = max_depth(curr->right)
+    // max_depth_left = max_depth(curr->left)
+    // if left sub tree doesnt exist left = 0 else left =1 , if right subtree doesnt exist then right =0 , else right =1
+    // int diameter = left+right+max_depth_left_+max_depth_right
+    // return diameter
+};  
 
 int main() {
     cout << "Running No. 26: Diameter of Binary Tree..." << endl;
